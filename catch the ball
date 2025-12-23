@@ -1,0 +1,43 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+int main() {
+    int ball_x, ball_y;
+    int cart_x;
+    int caught = 0;
+
+    printf("Enter ball initial X position: ");
+    scanf("%d", &ball_x);
+
+    printf("Enter ball initial Y position (height): ");
+    scanf("%d", &ball_y);
+
+    printf("Enter cart initial X position: ");
+    scanf("%d", &cart_x);
+
+    // Ball falling
+    while (ball_y > 0) {
+        ball_y--;  // ball falls down
+
+        // Cart moves towards ball
+        if (cart_x < ball_x)
+            cart_x++;
+        else if (cart_x > ball_x)
+            cart_x--;
+
+        printf("Ball at (%d, %d) | Cart at (%d, 0)\n",
+               ball_x, ball_y, cart_x);
+    }
+
+    // Check catch
+    if (cart_x == ball_x) {
+        caught = 1;
+    }
+
+    if (caught)
+        printf("\n✅ Ball caught successfully!\n");
+    else
+        printf("\n❌ Ball missed.\n");
+
+    return 0;
+}
